@@ -1,24 +1,48 @@
-
 // ==========================================
 // MAMA'S LITTLE WORLD 💖
-// Complete interactive script
+// COMPLETE INTERACTIVE SCRIPT
 // ==========================================
 
 // ------------------------------------------
-// 1. OPENING SCREEN
+// 1. OPENING SCREEN — BUTTON FIX
 // ------------------------------------------
 
-const introScreen = document.getElementById("introScreen");
-const enterBtn = document.getElementById("enterBtn");
+function setupOpeningScreen() {
+  const introScreen = document.getElementById("introScreen");
+  const enterBtn = document.getElementById("enterBtn");
 
-if (introScreen && enterBtn) {
-  enterBtn.addEventListener("click", () => {
+  if (!introScreen || !enterBtn) {
+    console.error("Opening screen elements not found.");
+    return;
+  }
+
+  enterBtn.type = "button";
+
+  if (enterBtn.dataset.openingReady === "true") return;
+  enterBtn.dataset.openingReady = "true";
+
+  enterBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
     introScreen.classList.add("hide");
+    introScreen.setAttribute("aria-hidden", "true");
+    enterBtn.disabled = true;
 
-    setTimeout(() => {
+    window.setTimeout(function () {
       introScreen.style.display = "none";
     }, 950);
   });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    setupOpeningScreen,
+    { once: true }
+  );
+} else {
+  setupOpeningScreen();
 }
 
 // ------------------------------------------
@@ -29,6 +53,7 @@ function createSparkles() {
   const layer = document.createElement("div");
   layer.className = "sparkle-layer";
   layer.setAttribute("aria-hidden", "true");
+
   document.body.appendChild(layer);
 
   const symbols = ["✨", "✧", "✦", "♡"];
@@ -36,16 +61,32 @@ function createSparkles() {
   for (let i = 0; i < 38; i++) {
     const sparkle = document.createElement("span");
 
+    sparkle.className = "sparkle";
+
     sparkle.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
     sparkle.style.left = Math.random() * 100 + "%";
-    sparkle.style.animationDelay = Math.random() * 15 + "s";
-    sparkle.style.animationDuration =
-      10 + Math.random() * 15 + "s";
 
-    sparkle.style.fontSize =
-      10 + Math.random() * 15 + "px";
+    sparkle.style.setProperty(
+      "--delay",
+      Math.random() * 15 + "s"
+    );
+
+    sparkle.style.setProperty(
+      "--duration",
+      10 + Math.random() * 15 + "s"
+    );
+
+    sparkle.style.setProperty(
+      "--size",
+      10 + Math.random() * 15 + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--drift",
+      (Math.random() * 70 - 35) + "px"
+    );
 
     layer.appendChild(sparkle);
   }
@@ -54,51 +95,85 @@ function createSparkles() {
 createSparkles();
 
 // ------------------------------------------
-// 3. BIRTHDAY COUNTDOWN 🎂
+// 3. TIME SINCE HER BIRTHDAY 🎂
+// Birthday: 21 December 2008
 // ------------------------------------------
 
 function updateCountdown() {
-  const birthday = new Date("December 21, 2027 00:00:00").getTime();
-  const now = Date.now();
-  const difference = birthday - now;
+  const birthDate = new Date(2008, 11, 21, 0, 0, 0);
+  const now = new Date();
 
+  const yearsElement = document.getElementById("years");
   const daysElement = document.getElementById("days");
   const hoursElement = document.getElementById("hours");
   const minutesElement = document.getElementById("minutes");
   const secondsElement = document.getElementById("seconds");
 
-  if (!daysElement || !hoursElement ||
-      !minutesElement || !secondsElement) {
+  if (
+    !yearsElement ||
+    !daysElement ||
+    !hoursElement ||
+    !minutesElement ||
+    !secondsElement
+  ) {
+    console.error("Birthday counter elements are missing.");
     return;
   }
 
-  if (difference <= 0) {
-    daysElement.textContent = "000";
-    hoursElement.textContent = "00";
-    minutesElement.textContent = "00";
-    secondsElement.textContent = "00";
-    return;
+  let years = now.getFullYear() - birthDate.getFullYear();
+
+  let latestBirthday = new Date(
+    now.getFullYear(),
+    birthDate.getMonth(),
+    birthDate.getDate(),
+    0, 0, 0
+  );
+
+  if (now < latestBirthday) {
+    years--;
+
+    latestBirthday = new Date(
+      now.getFullYear() - 1,
+      birthDate.getMonth(),
+      birthDate.getDate(),
+      0, 0, 0
+    );
   }
 
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor(
-    (difference / (1000 * 60 * 60)) % 24
-  );
-  const minutes = Math.floor(
-    (difference / (1000 * 60)) % 60
-  );
-  const seconds = Math.floor(
-    (difference / 1000) % 60
+  let remaining = Math.max(
+    0,
+    now.getTime() - latestBirthday.getTime()
   );
 
-  daysElement.textContent = String(days).padStart(3, "0");
-  hoursElement.textContent = String(hours).padStart(2, "0");
-  minutesElement.textContent = String(minutes).padStart(2, "0");
-  secondsElement.textContent = String(seconds).padStart(2, "0");
+  const days = Math.floor(remaining / 86400000);
+  remaining -= days * 86400000;
+
+  const hours = Math.floor(remaining / 3600000);
+  remaining -= hours * 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  remaining -= minutes * 60000;
+
+  const seconds = Math.floor(remaining / 1000);
+
+  yearsElement.textContent =
+    String(years).padStart(2, "0");
+
+  daysElement.textContent =
+    String(days).padStart(3, "0");
+
+  hoursElement.textContent =
+    String(hours).padStart(2, "0");
+
+  minutesElement.textContent =
+    String(minutes).padStart(2, "0");
+
+  secondsElement.textContent =
+    String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
+window.setInterval(updateCountdown, 1000);
 
 // ------------------------------------------
 // 4. FRIENDSHIP QUIZ 💖
@@ -107,22 +182,12 @@ setInterval(updateCountdown, 1000);
 const quizQuestions = [
   {
     question: "Who is my special?",
-    options: [
-      "Jeni",
-      "Raksha 💖",
-      "Sameer",
-      "Nobody"
-    ],
+    options: ["Jeni", "Raksha 💖", "Sameer", "Nobody"],
     correct: 1
   },
   {
     question: "What matters most in our friendship?",
-    options: [
-      "Trust",
-      "Money",
-      "Everything",
-      "Nothing"
-    ],
+    options: ["Trust", "Money", "Everything", "Nothing"],
     correct: 3
   },
   {
@@ -224,9 +289,14 @@ let answered = false;
 
 function loadQuestion() {
   if (
-    !questionNumber || !quizScore || !quizProgress ||
-    !questionText || !answerOptions || !answerFeedback ||
-    !nextQuestion || !quizResult
+    !questionNumber ||
+    !quizScore ||
+    !quizProgress ||
+    !questionText ||
+    !answerOptions ||
+    !answerFeedback ||
+    !nextQuestion ||
+    !quizResult
   ) {
     return;
   }
@@ -255,6 +325,7 @@ function loadQuestion() {
 
     button.type = "button";
     button.className = "answer-btn";
+
     button.textContent =
       `${String.fromCharCode(65 + index)}) ${option}`;
 
@@ -272,7 +343,9 @@ function selectAnswer(selectedIndex, selectedButton) {
   answered = true;
 
   const question = quizQuestions[currentQuestion];
-  const buttons = answerOptions.querySelectorAll("button");
+
+  const buttons =
+    answerOptions.querySelectorAll("button");
 
   buttons.forEach(button => {
     button.disabled = true;
@@ -283,7 +356,9 @@ function selectAnswer(selectedIndex, selectedButton) {
 
     selectedButton.classList.add("correct");
 
-    answerFeedback.textContent = "Correct! You know us so well! 💖";
+    answerFeedback.textContent =
+      "Correct! You know us so well! 💖";
+
   } else {
     selectedButton.classList.add("wrong");
 
@@ -308,24 +383,30 @@ function selectAnswer(selectedIndex, selectedButton) {
 
 function showQuizResult() {
   questionNumber.textContent = "Quiz completed!";
+
   questionText.textContent = "";
   answerOptions.innerHTML = "";
   answerFeedback.textContent = "";
+
   nextQuestion.hidden = true;
   quizResult.hidden = false;
 
   quizProgress.style.width = "100%";
+
   quizScore.textContent = `Score: ${score}`;
 
   if (score === 10) {
     resultText.textContent =
       "10/10! Perfect! You know this little friendship inside out! 🥹💖";
+
   } else if (score >= 7) {
     resultText.textContent =
       `${score}/10! Amazing! You know so many of our little memories! 🫶`;
+
   } else if (score >= 4) {
     resultText.textContent =
       `${score}/10! Not bad! But you still have some memories to explore! 😂`;
+
   } else {
     resultText.textContent =
       `${score}/10! Ahaa! Looks like you need to read this diary again! 💌`;
@@ -368,7 +449,9 @@ const PHOTO_STORAGE_KEY = "mamaLittleWorldPhotos";
 
 function getSavedPhotos() {
   try {
-    return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || "[]");
+    return JSON.parse(
+      localStorage.getItem(PHOTO_STORAGE_KEY) || "[]"
+    );
   } catch {
     return [];
   }
@@ -383,19 +466,27 @@ function displayBoothPhotos() {
 
   photos.forEach((photo, index) => {
     const wrapper = document.createElement("div");
+
     wrapper.className = "booth-photo";
 
     const image = document.createElement("img");
+
     image.src = photo;
     image.alt = `Photo booth memory ${index + 1}`;
 
     const removeButton = document.createElement("button");
+
     removeButton.type = "button";
     removeButton.textContent = "×";
-    removeButton.setAttribute("aria-label", "Remove photo");
+
+    removeButton.setAttribute(
+      "aria-label",
+      "Remove photo"
+    );
 
     removeButton.addEventListener("click", () => {
       const updatedPhotos = getSavedPhotos();
+
       updatedPhotos.splice(index, 1);
 
       localStorage.setItem(
@@ -408,6 +499,7 @@ function displayBoothPhotos() {
 
     wrapper.appendChild(image);
     wrapper.appendChild(removeButton);
+
     boothGallery.appendChild(wrapper);
   });
 }
@@ -439,6 +531,7 @@ if (photoUpload) {
       );
 
       displayBoothPhotos();
+
     } catch {
       alert(
         "Your browser storage is full. Try adding fewer or smaller photos."
@@ -455,21 +548,40 @@ displayBoothPhotos();
 // 6. SECRET CORNER 🔐
 // ------------------------------------------
 
-const secretPassword = document.getElementById("secretPassword");
-const unlockSecret = document.getElementById("unlockSecret");
-const secretFeedback = document.getElementById("secretFeedback");
-const secretMessage = document.getElementById("secretMessage");
+const secretPassword =
+  document.getElementById("secretPassword");
+
+const unlockSecret =
+  document.getElementById("unlockSecret");
+
+const secretFeedback =
+  document.getElementById("secretFeedback");
+
+const secretMessage =
+  document.getElementById("secretMessage");
 
 function checkSecret() {
-  if (!secretPassword || !secretFeedback || !secretMessage) return;
+  if (
+    !secretPassword ||
+    !secretFeedback ||
+    !secretMessage
+  ) {
+    return;
+  }
 
-  const enteredPassword = secretPassword.value.trim().toLowerCase();
+  const enteredPassword =
+    secretPassword.value.trim().toLowerCase();
 
   if (enteredPassword === "mama") {
-    secretFeedback.textContent = "You found the secret! 💖";
+    secretFeedback.textContent =
+      "You found the secret! 💖";
+
     secretMessage.hidden = false;
+
   } else {
-    secretFeedback.textContent = "Ahaa u are Wrong !!! 😂";
+    secretFeedback.textContent =
+      "Ahaa u are Wrong !!! 😂";
+
     secretMessage.hidden = true;
   }
 }
@@ -490,13 +602,19 @@ if (secretPassword) {
 // 7. FINAL SURPRISE 💌
 // ------------------------------------------
 
-const finalReveal = document.getElementById("finalReveal");
-const finalMessage = document.getElementById("finalMessage");
+const finalReveal =
+  document.getElementById("finalReveal");
+
+const finalMessage =
+  document.getElementById("finalMessage");
 
 if (finalReveal && finalMessage) {
   finalReveal.addEventListener("click", () => {
     finalMessage.hidden = false;
-    finalReveal.textContent = "Your surprise is open 💖";
+
+    finalReveal.textContent =
+      "Your surprise is open 💖";
+
     finalReveal.disabled = true;
   });
 }
