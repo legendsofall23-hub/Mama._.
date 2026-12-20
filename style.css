@@ -49,9 +49,7 @@ a {
   text-decoration: none;
 }
 
-/* --------------------------------
-   FLOATING SPARKLES
--------------------------------- */
+/* FLOATING SPARKLES */
 
 .sparkle-layer {
   position: fixed;
@@ -99,9 +97,7 @@ a {
   }
 }
 
-/* --------------------------------
-   NAVIGATION
--------------------------------- */
+/* NAVIGATION */
 
 .site-header {
   position: sticky;
@@ -143,9 +139,7 @@ a {
   color: var(--rose);
 }
 
-/* --------------------------------
-   OPENING SCREEN
--------------------------------- */
+/* OPENING SCREEN */
 
 .intro-screen {
   position: fixed;
@@ -189,9 +183,7 @@ a {
   color: #E9D8C5;
 }
 
-/* --------------------------------
-   COMMON ELEMENTS
--------------------------------- */
+/* COMMON ELEMENTS */
 
 .eyebrow {
   font-size: 10px;
@@ -242,6 +234,7 @@ h1, h2, h3 {
   font-weight: 600;
   box-shadow: 0 7px 20px rgba(56,37,31,.18);
   transition: transform .25s, background .25s;
+  cursor: pointer;
 }
 
 .primary-btn:hover {
@@ -255,9 +248,7 @@ h1, h2, h3 {
   transform: none;
 }
 
-/* --------------------------------
-   HERO
--------------------------------- */
+/* HERO */
 
 .hero {
   min-height: 620px;
@@ -292,9 +283,7 @@ h1, h2, h3 {
   letter-spacing: 12px;
 }
 
-/* --------------------------------
-   LETTER
--------------------------------- */
+/* LETTER */
 
 .paper-card {
   position: relative;
@@ -341,9 +330,7 @@ h1, h2, h3 {
   font-size: 25px !important;
 }
 
-/* --------------------------------
-   COUNTDOWN
--------------------------------- */
+/* BIRTHDAY COUNTER */
 
 .countdown-section {
   background: rgba(232,217,198,.35);
@@ -354,14 +341,15 @@ h1, h2, h3 {
 }
 
 .countdown-card {
-  max-width: 700px;
+  max-width: 850px;
   margin: 35px auto 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
 }
 
 .countdown-card div {
+  min-width: 0;
   padding: 25px 10px;
   background: var(--white);
   border: 1px solid var(--beige);
@@ -371,7 +359,7 @@ h1, h2, h3 {
 .countdown-card strong {
   display: block;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: clamp(28px, 5vw, 48px);
   color: var(--rose);
 }
 
@@ -380,9 +368,7 @@ h1, h2, h3 {
   color: var(--coffee);
 }
 
-/* --------------------------------
-   SCRAPBOOK PHOTOS
--------------------------------- */
+/* SCRAPBOOK PHOTOS */
 
 .scrapbook-section {
   max-width: 1150px;
@@ -431,8 +417,6 @@ h1, h2, h3 {
   color: var(--coffee);
 }
 
-/* MEMORY 11 AND 12 */
-
 .special-memory-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -457,9 +441,7 @@ h1, h2, h3 {
   text-align: center;
 }
 
-/* --------------------------------
-   PHOTO LIGHTBOX
--------------------------------- */
+/* PHOTO LIGHTBOX */
 
 .photo-lightbox {
   position: fixed;
@@ -494,9 +476,7 @@ h1, h2, h3 {
   font-size: 35px;
 }
 
-/* --------------------------------
-   OPEN WHEN
--------------------------------- */
+/* OPEN WHEN */
 
 .letter-grid {
   display: grid;
@@ -528,9 +508,7 @@ h1, h2, h3 {
   font-size: 14px;
 }
 
-/* --------------------------------
-   FIVE MUSIC CHAPTERS
--------------------------------- */
+/* MUSIC CHAPTERS */
 
 .chapter-grid {
   display: grid;
@@ -595,9 +573,7 @@ h1, h2, h3 {
   color: var(--rose);
 }
 
-/* --------------------------------
-   QUIZ
--------------------------------- */
+/* QUIZ */
 
 .quiz-card,
 .secret-card,
@@ -667,6 +643,16 @@ h1, h2, h3 {
   cursor: default;
 }
 
+.answer-options button.correct {
+  background: #e4f0df;
+  border-color: #71936a;
+}
+
+.answer-options button.wrong {
+  background: #f6e1df;
+  border-color: #b56b68;
+}
+
 #answerFeedback {
   min-height: 32px;
   padding-top: 12px;
@@ -687,9 +673,7 @@ h1, h2, h3 {
   margin: 15px 0;
 }
 
-/* --------------------------------
-   PHOTO BOOTH
--------------------------------- */
+/* PHOTO BOOTH */
 
 .upload-btn {
   display: inline-block;
@@ -740,9 +724,7 @@ h1, h2, h3 {
   margin-top: 15px;
 }
 
-/* --------------------------------
-   SECRET SECTION
--------------------------------- */
+/* SECRET SECTION */
 
 .secret-section {
   color: var(--ivory);
@@ -797,9 +779,7 @@ h1, h2, h3 {
   color: var(--rose);
 }
 
-/* --------------------------------
-   FINAL SECRET
--------------------------------- */
+/* FINAL SECRET */
 
 .final-envelope {
   text-align: center;
@@ -840,9 +820,7 @@ h1, h2, h3 {
   font-size: 25px;
 }
 
-/* --------------------------------
-   FOOTER
--------------------------------- */
+/* FOOTER */
 
 footer {
   position: relative;
@@ -859,9 +837,7 @@ footer p + p {
   color: var(--gold);
 }
 
-/* --------------------------------
-   ANIMATIONS
--------------------------------- */
+/* ANIMATIONS */
 
 @keyframes rise {
   from {
@@ -879,9 +855,7 @@ footer p + p {
   display: none !important;
 }
 
-/* --------------------------------
-   TABLET
--------------------------------- */
+/* TABLET */
 
 @media (max-width: 800px) {
   .photo-grid {
@@ -902,9 +876,7 @@ footer p + p {
   }
 }
 
-/* --------------------------------
-   MOBILE
--------------------------------- */
+/* MOBILE */
 
 @media (max-width: 540px) {
   .site-header {
@@ -958,9 +930,7 @@ footer p + p {
   }
 }
 
-/* --------------------------------
-   REDUCED MOTION
--------------------------------- */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *,
